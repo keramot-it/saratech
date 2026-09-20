@@ -1,0 +1,106 @@
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+WARN OpenNext is not fully compatible with Windows.
+WARN For optimal performance, it is recommended to use Windows Subsystem for Linux (WSL).
+WARN While OpenNext may function on Windows, it could encounter unpredictable failures during runtime.
+App directory: D:\Project\saratech\saratech-next
+Next.js version : 16.3.5
+@opennextjs/cloudflare version: 1.20.6
+@opennextjs/aws version: 4.1.4
+workerd compatibility_date: 2026-09-01
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> saratech-next@1.0.0 build
+> next build
+
+▲ Next.js 16.3.5 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 32ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.0s
+  Running TypeScript ...
+  Finished TypeScript in 3.9s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/39) ...
+  Generating static pages using 11 workers (9/39) 
+  Generating static pages using 11 workers (19/39) 
+  Generating static pages using 11 workers (29/39) 
+✓ Generating static pages using 11 workers (39/39) in 1665ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /admin
+├ ○ /admin/login
+├ ƒ /admin/messages
+├ ƒ /admin/subscribers
+├ ƒ /api/admin/login
+├ ƒ /api/admin/logout
+├ ƒ /api/admin/messages/[id]
+├ ƒ /api/contact
+├ ƒ /api/newsletter
+├ ○ /apple-icon.png
+├ ○ /build-with-us
+├ ○ /careers
+├ ○ /contact
+├ ○ /icon.png
+├ ○ /privacy-policy
+├ ○ /products
+├   /products/[slug]
+│ ├ ● /products/ginza-xiaoma
+│ ├ ● /products/im-chat
+│ ├ ● /products/gx-diary
+│ └ ● [+2 more paths]
+├ ○ /projects
+├   /projects/[slug]
+│ ├ ● /projects/ginza-xiaoma
+│ ├ ● /projects/im-chat
+│ ├ ● /projects/gx-diary
+│ └ ● [+2 more paths]
+├ ○ /robots.txt
+├ ○ /schedule-a-meeting
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/cloud-devops
+│ ├ ● /services/software-architecture
+│ ├ ● /services/digital-product-design
+│ └ ● [+3 more paths]
+├ ○ /sitemap.xml
+├ ○ /solutions
+└ ○ /terms
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+WARN Node.js middleware support is experimental in cloudflare, and not officially maintained by OpenNext maintainers. Use at your own risk.
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling Node.js middleware...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 8.292s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next\worker.js` 🚀
+[0m
+OpenNext build complete.

@@ -1,0 +1,47 @@
+// SARA Tech — database schema (PostgreSQL / Neon)
+// Apply with: npm run db:push   (or prisma migrate deploy for versioned migrations)
+
+generator prisma_client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+  runtime  = "nodejs" // runs under Node and workerd (nodejs_compat) via OpenNext
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  message   String
+  // quotation-form extras
+  service   String?
+  budget    String?
+  timeline  String?
+  source    String   @default("contact") // "contact" | "quotation"
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([source])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

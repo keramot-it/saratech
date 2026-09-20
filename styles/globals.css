@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SARA Tech design tokens
+   Palette extracted from the SARA Tech logo (indigo #1d174f, rose #ee446e,
+   periwinkle #857db5) and the original Elementor kit theme colors.
+   ========================================================================== */
+
+@theme {
+  /* brand */
+  --color-ink: #17124e; /* headings / dark text — logo dominant */
+  --color-deep: #00064d; /* brand navy — dark surfaces */
+  --color-navy: #0c0940; /* darker section background */
+  --color-indigo: #2e307d; /* interactive / links */
+  --color-rose: #ee446e; /* THE accent — used sparingly */
+  --color-rose-deep: #d63a61;
+  --color-rose-soft: #fdeef2;
+  --color-peri: #7579a7; /* periwinkle — muted secondary */
+  --color-sky: #6d8ac5; /* soft blue — tertiary */
+
+  /* neutrals */
+  --color-paper: #f7f7fc; /* page background */
+  --color-mist: #f0f0f5; /* alternating section background */
+  --color-line: #e3e4f0; /* hairline borders */
+  --color-muted: #5d6183; /* secondary text */
+
+  /* typography */
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* radii & shadows */
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(23 18 78 / 0.04), 0 8px 24px -8px rgb(23 18 78 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(23 18 78 / 0.05), 0 16px 40px -12px rgb(23 18 78 / 0.18);
+
+  /* motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background: var(--color-rose);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   Components — shared primitives built on the tokens
+   ========================================================================== */
+
+@layer components {
+  /* Engineering annotation: mono eyebrow used above every section heading.
+     Signature element — reads like a technical drawing label. */
+  .eyebrow {
+    @apply font-mono text-[0.72rem] font-medium tracking-[0.18em] uppercase;
+    color: var(--color-peri);
+  }
+
+  .eyebrow::before {
+    content: "§ ";
+    color: var(--color-rose);
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-[76.5rem] px-5 sm:px-8 lg:px-10;
+  }
+
+  .card-surface {
+    @apply rounded-(--radius-card) border border-line bg-white shadow-(--shadow-soft);
+  }
+
+  /* fine blueprint grid used behind hero + dark bands */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(23 18 78 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 18 78 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-blueprint-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* rose marker stroke under a key word — draw once per screen */
+  .mark-rose {
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-rose) 30%, transparent) 0%,
+      color-mix(in srgb, var(--color-rose) 30%, transparent) 34%,
+      transparent 34%
+    );
+  }
+
+  .prose-sara {
+    @apply text-[1.05rem] leading-[1.85] text-muted;
+  }
+  .prose-sara h2 {
+    @apply mt-10 mb-4 font-display text-2xl font-semibold text-ink;
+  }
+  .prose-sara h3 {
+    @apply mt-8 mb-3 font-display text-xl font-semibold text-ink;
+  }
+  .prose-sara p {
+    @apply mb-5;
+  }
+  .prose-sara ul {
+    @apply mb-6 list-disc space-y-2 pl-6;
+  }
+  .prose-sara a {
+    @apply font-medium text-indigo underline decoration-rose/50 decoration-2 underline-offset-4;
+  }
+  .prose-sara strong {
+    @apply font-semibold text-ink;
+  }
+}
+
+  /* utility niceties */
+  @utility text-balance {
+    text-wrap: balance;
+  }
+
+  /* mobile menu entrance (panel is display:none when closed) */
+  .menu-panel {
+    animation: menu-in 0.3s var(--ease-out-expo) both;
+  }
+
+  @keyframes menu-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  /* ---- scroll reveals (no animation library) ----
+     JS adds .is-visible via IntersectionObserver; motion is pure CSS. */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 24px));
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s var(--ease-out-expo),
+      transform 0.7s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  [data-reveal="stagger"] {
+    transform: none; /* the container itself stays put; children animate */
+  }
+
+  [data-reveal="stagger"] > * {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  [data-reveal="stagger"].is-visible > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.65s var(--ease-out-expo),
+      transform 0.65s var(--ease-out-expo);
+    transition-delay: calc(var(--stagger-gap, 0.09s) * var(--stagger-i, 0));
+  }
+
+  [data-reveal="stagger"].is-visible > *:nth-child(1) { --stagger-i: 0; }
+  [data-reveal="stagger"].is-visible > *:nth-child(2) { --stagger-i: 1; }
+  [data-reveal="stagger"].is-visible > *:nth-child(3) { --stagger-i: 2; }
+  [data-reveal="stagger"].is-visible > *:nth-child(4) { --stagger-i: 3; }
+  [data-reveal="stagger"].is-visible > *:nth-child(5) { --stagger-i: 4; }
+  [data-reveal="stagger"].is-visible > *:nth-child(6) { --stagger-i: 5; }
+  [data-reveal="stagger"].is-visible > *:nth-child(7) { --stagger-i: 6; }
+  [data-reveal="stagger"].is-visible > *:nth-child(8) { --stagger-i: 7; }
+  [data-reveal="stagger"].is-visible > *:nth-child(9) { --stagger-i: 8; }
+  [data-reveal="stagger"].is-visible > *:nth-child(10) { --stagger-i: 9; }
+  [data-reveal="stagger"].is-visible > *:nth-child(11) { --stagger-i: 10; }
+  [data-reveal="stagger"].is-visible > *:nth-child(12) { --stagger-i: 11; }

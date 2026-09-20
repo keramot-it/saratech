@@ -1,0 +1,21 @@
+diff --git a/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js b/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js
+index c847154..2591d76 100644
+--- a/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js
++++ b/node_modules/@opennextjs/aws/dist/build/copyTracedFiles.js
+@@ -234,7 +234,15 @@ File ${serverPath} does not exist
+         }
+         if (symlink) {
+             try {
+-                symlinkSync(symlink, to);
++                if (process.platform === "win32") {
++                    // Windows: default (file) symlinks need admin/developer-mode.
++                    // Directory junctions do not — resolve the relative target
++                    // to an absolute path as junctions require one.
++                    symlinkSync(path.resolve(path.dirname(to), symlink), to, "junction");
++                }
++                else {
++                    symlinkSync(symlink, to);
++                }
+             }
+             catch (e) {
+                 if (e.code !== "EEXIST") {
