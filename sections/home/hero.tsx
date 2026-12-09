@@ -22,7 +22,7 @@ export function HomeHero() {
         aria-hidden
         className="absolute top-8 right-8 hidden font-mono text-[0.65rem] tracking-[0.2em] text-peri/60 lg:block"
       >
-        RAJSHAHI · TOKYO · SHENZHEN
+        DHAKA · TOKYO · SHENZHEN
       </span>
 
       <div className="container-site relative">
@@ -40,7 +40,7 @@ export function HomeHero() {
             <Reveal delay={0.16}>
               <p className="mt-6 max-w-lg text-[1.15rem] leading-relaxed text-muted">
                 We help corporates move like start-ups, and start-ups grow into
-                corporates — with secure, scalable software built across Rajshahi,
+                corporates — with secure, scalable software built across Dhaka,
                 Tokyo and Shenzhen.
               </p>
             </Reveal>

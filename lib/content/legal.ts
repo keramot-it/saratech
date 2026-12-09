@@ -4,7 +4,7 @@ export const privacyPolicy = {
     {
       title: "1. Who we are",
       body: [
-        "SARA Tech Limited (\"SARA Tech\", \"we\", \"us\") is a software development company with offices in Rajshahi (Bangladesh), Yamato, Kanagawa (Japan) and Shenzhen (China). This policy explains how we collect, use and protect your personal information when you use our website at saratech.com.bd.",
+        "SARA Tech Limited (\"SARA Tech\", \"we\", \"us\") is a software development company with offices in Dhaka (Bangladesh), Yamato, Kanagawa (Japan) and Shenzhen (China). This policy explains how we collect, use and protect your personal information when you use our website at saratech.com.bd.",
       ],
     },
     {
@@ -39,7 +39,7 @@ export const privacyPolicy = {
     {
       title: "6. Your rights",
       body: [
-        "You may request a copy of the personal data we hold about you, ask us to correct it, or ask us to delete it at any time. To make a request, email sales@saratechltd.com. We will respond within 30 days.",
+        "You may request a copy of the personal data we hold about you, ask us to correct it, or ask us to delete it at any time. To make a request, email sales@saratech.com.bd. We will respond within 30 days.",
       ],
     },
     {
@@ -51,7 +51,7 @@ export const privacyPolicy = {
     {
       title: "8. Contact",
       body: [
-        "Questions about this policy or your data? Email sales@saratechltd.com or write to us at 94/1 (1st Floor), Talaimari, Rajshahi 6204, Bangladesh.",
+        "Questions about this policy or your data? Email sales@saratech.com.bd or write to us at 19, Road - 01, Block-C, Banosree, Rampura, Dhaka-1219, Bangladesh.",
       ],
     },
   ],
@@ -105,7 +105,7 @@ export const terms = {
     {
       title: "8. Contact",
       body: [
-        "For questions about these terms, email sales@saratechltd.com.",
+        "For questions about these terms, email sales@saratech.com.bd.",
       ],
     },
   ],

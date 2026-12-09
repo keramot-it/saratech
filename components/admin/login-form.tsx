@@ -63,7 +63,7 @@ export function LoginForm() {
               required
               autoComplete="username"
               className="border-white/15 bg-white/10 text-white placeholder:text-white/40"
-              placeholder="admin@saratechltd.com"
+              placeholder="admin@saratech.com.bd"
             />
           </Field>
           <Field label="Password" htmlFor="admin-password" className="[&_label]:text-white/80">

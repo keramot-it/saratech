@@ -62,10 +62,10 @@ export default function SchedulePage() {
                 <p className="rounded-(--radius-card) bg-mist p-6 text-[0.85rem] leading-relaxed text-muted">
                   Can't find a slot that works? Email{" "}
                   <a
-                    href="mailto:sales@saratechltd.com"
+                    href="mailto:sales@saratech.com.bd"
                     className="font-medium text-indigo underline decoration-rose/50 decoration-2 underline-offset-4"
                   >
-                    sales@saratechltd.com
+                    sales@saratech.com.bd
                   </a>{" "}
                   or use the{" "}
                   <a

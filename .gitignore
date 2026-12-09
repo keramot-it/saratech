@@ -32,3 +32,5 @@ worker-configuration.d.ts
 
 # typescript
 *.tsbuildinfo
+.auth-secret-backup
+*.log

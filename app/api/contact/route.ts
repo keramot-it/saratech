@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "The form backend is not configured yet. Please email sales@saratechltd.com directly.",
+          "The form backend is not configured yet. Please email sales@saratech.com.bd directly.",
       },
       { status: 503 },
     );

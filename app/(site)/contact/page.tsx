@@ -8,12 +8,12 @@ import { offices, site } from "@/lib/content/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Drop us a line — SARA Tech offices in Rajshahi (Bangladesh), Yamato-Kanagawa (Japan) and Shenzhen (China). We usually reply within two business days.",
+    "Drop us a line — SARA Tech offices in Dhaka (Bangladesh), Yamato-Kanagawa (Japan) and Shenzhen (China). We usually reply within two business days.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact SARA Tech",
     description:
-      "Reach our teams in Rajshahi, Yamato-Kanagawa and Shenzhen — or send a message straight from the site.",
+      "Reach our teams in Dhaka, Yamato-Kanagawa and Shenzhen — or send a message straight from the site.",
     images: [{ url: site.ogImage, width: 1200, height: 630, alt: "Contact SARA Tech" }],
   },
 };
@@ -40,7 +40,7 @@ const localBusinessJsonLd = {
       addressCountry: office.code,
     },
     // GeoCoordinates included only where verified — omitted for the
-    // Bangladesh office rather than guessing for the new Rajshahi address
+    // Bangladesh office (no verified coordinates for the current address)
     ...(office.geo
       ? {
           geo: {

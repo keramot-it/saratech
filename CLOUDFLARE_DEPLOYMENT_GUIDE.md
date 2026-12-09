@@ -184,7 +184,7 @@ curl -s -o /dev/null -w "/blog -> %{http_code} (expect 404)\n" "$BASE/blog"
 - [ ] Contact form: submit at `/contact` → appears in `/admin/messages` (verifies Neon writes)
 - [ ] Quotation form at `/build-with-us` → appears in `/admin/messages` as `quotation`
 - [ ] `/schedule-a-meeting` loads the Calendly widget
-- [ ] Footer shows the Rajshahi Bangladesh office (`94/1 (1st Floor), Talaimari, Rajshahi 6204`)
+- [ ] Footer shows the Bangladesh office (`19, Road - 01, Block-C, Banosree, Rampura, Dhaka-1219`) and `@saratech.com.bd` emails
 - [ ] `https://saratech.com.bd/sitemap.xml` lists 28 URLs (no `/blog`), all with the production domain
 - [ ] SSL/TLS mode is **Full (strict)**; `https://` canonical redirect works
 - [ ] `www.saratech.com.bd` 301-redirects to `saratech.com.bd`

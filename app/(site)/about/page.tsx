@@ -11,7 +11,7 @@ import { ButtonLink } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "SARA Tech is a dynamic, innovation-driven software company transforming ideas into impactful technology solutions — with offices in Rajshahi, Tokyo and Shenzhen.",
+    "SARA Tech is a dynamic, innovation-driven software company transforming ideas into impactful technology solutions — with offices in Dhaka, Tokyo and Shenzhen.",
   alternates: { canonical: "/about" },
 };
 

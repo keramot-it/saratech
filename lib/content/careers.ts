@@ -18,7 +18,7 @@ export const careers = {
       body: "Flexible hours, remote-friendly policies, performance bonuses and team retreats.",
     },
   ],
-  contactEmail: "sales@saratechltd.com",
+  contactEmail: "sales@saratech.com.bd",
 } as const;
 
 export const openings: {

@@ -49,7 +49,7 @@ Everything else — home, services, projects, products, contact, legal — is st
    | Variable | Type | Value |
    |---|---|---|
    | `DATABASE_URL` | **Secret** | Neon pooled connection string (see below) |
-   | `ADMIN_EMAIL` | Secret | e.g. `sales@saratechltd.com` |
+   | `ADMIN_EMAIL` | Secret | e.g. `sales@saratech.com.bd` |
    | `ADMIN_PASSWORD` | Secret | a strong password |
    | `AUTH_SECRET` | **Secret** | 64-char random hex (command below) |
    | `NEXT_PUBLIC_SITE_URL` | Variable | `https://saratech.com.bd` |
